@@ -1,0 +1,11 @@
+/target/
+/build/
+.DS_Store
+.env
+.env.*
+*.xcuserstate
+xcuserdata/
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile

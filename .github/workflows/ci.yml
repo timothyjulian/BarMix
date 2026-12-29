@@ -1,0 +1,30 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check toolchains
+        run: |
+          swiftc --version
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup override set stable
+          rustc --version
+      - name: Test and build
+        run: make check
+      - name: Validate app bundle
+        run: |
+          plutil -lint build/BarMix.app/Contents/Info.plist
+          codesign --verify --strict build/BarMix.app

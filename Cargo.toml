@@ -1,0 +1,15 @@
+[package]
+name = "barmix"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Real-time stereo volume control for the BarMix macOS menu bar mixer"
+repository = "https://github.com/timothyjulian/BarMix"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[profile.release]
+panic = "abort"

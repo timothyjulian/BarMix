@@ -31,7 +31,9 @@ impl Ramp {
             self.target = gain;
             self.left = self.frames;
         }
-        for (src, dst) in input.chunks_exact(2).zip(output.chunks_exact_mut(2)) {
+        let (input_frames, _) = input.as_chunks::<2>();
+        let (output_frames, _) = output.as_chunks_mut::<2>();
+        for (src, dst) in input_frames.iter().zip(output_frames) {
             if self.left > 0 {
                 self.current += (self.target - self.current) / self.left as f32;
                 self.left -= 1;
